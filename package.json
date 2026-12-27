@@ -1,6 +1,6 @@
 {
-  "name": "@payamprivate/node-red-match-sequence",
-  "version": "0.1.0",
+  "name": "@poyeshsoftware/node-red-match-sequence",
+  "version": "0.1.1",
   "description": "Replay ordered results into independent scoreboards and isolate retries, gaps and conflicts in Node-RED.",
   "license": "MIT",
   "author": "Poyesh Software",
