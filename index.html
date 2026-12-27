@@ -1,0 +1,20 @@
+<script type="text/javascript">
+RED.nodes.registerType('match-sequence',{
+    category:'function', color:'#C1D7DF', inputs:1, outputs:3, icon:'function.svg',
+    defaults:{name:{value:''},capacity:{value:128,required:true,validate:function(v){
+      return Number.isInteger(+v) && +v>=1 && +v<=10000;
+    }}},
+    label:function(){return this.name||'match sequence';},
+    outputLabels:['accepted score','needs review','duplicate or forgotten']
+});
+</script>
+<script type="text/html" data-template-name="match-sequence">
+<div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+<div class="form-row"><label for="node-input-capacity">Matches</label><input id="node-input-capacity" type="number" min="1" max="10000"></div>
+</script>
+<script type="text/html" data-help-name="match-sequence">
+<p>Rebuild scores from ordered results. Expects a payload such as
+<code>{"match":"club-4","seq":1,"side":"A","points":2,"target":5}</code>.</p>
+<p>The original payload is retained. Read <code>msg.matchSequence</code> for a score, a reason for review or a duplicate acknowledgement. Sequences start at one per match.</p>
+<p>Keep the same target. Repeat events do not change totals. To release a completed match send <code>{"op":"forget","match":"club-4","seq":3}</code> with its final sequence number. Only accept that operation from a trusted source.</p>
+</script>

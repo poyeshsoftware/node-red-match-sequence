@@ -1,0 +1,45 @@
+{
+  "name": "@payamprivate/node-red-match-sequence",
+  "version": "0.1.0",
+  "description": "Replay ordered results into independent scoreboards and isolate retries, gaps and conflicts in Node-RED.",
+  "license": "MIT",
+  "author": "Poyesh Software",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poyeshsoftware/node-red-match-sequence.git"
+  },
+  "bugs": {
+    "url": "https://github.com/poyeshsoftware/node-red-match-sequence/issues"
+  },
+  "homepage": "https://github.com/poyeshsoftware/node-red-match-sequence#readme",
+  "scripts": {
+    "test": "node --test && mocha runtime.cjs --timeout 10000 --exit"
+  },
+  "files": [
+    "index.js",
+    "examples",
+    "index.html",
+    "ledger.js",
+    "test",
+    "runtime.cjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "node-red",
+    "scoreboard",
+    "streaming",
+    "deduplication"
+  ],
+  "node-red": {
+    "nodes": {
+      "match-sequence": "index.js"
+    }
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "node-red": "^5.0.12",
+    "node-red-node-test-helper": "^0.3.6"
+  }
+}

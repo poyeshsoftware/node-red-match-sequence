@@ -1,0 +1,124 @@
+[
+  {
+    "type": "tab",
+    "id": "demo",
+    "label": "Score stream lab"
+  },
+  {
+    "id": "m0",
+    "z": "demo",
+    "type": "inject",
+    "name": "1 · A scores 2",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"match\":\"final\",\"seq\":1,\"side\":\"A\",\"points\":2,\"target\":5}",
+    "payloadType": "json",
+    "once": false,
+    "x": 145,
+    "y": 80,
+    "wires": [
+      [
+        "ordered"
+      ]
+    ]
+  },
+  {
+    "id": "m1",
+    "z": "demo",
+    "type": "inject",
+    "name": "3 · A scores 3",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"match\":\"final\",\"seq\":3,\"side\":\"A\",\"points\":3,\"target\":5}",
+    "payloadType": "json",
+    "once": false,
+    "x": 145,
+    "y": 140,
+    "wires": [
+      [
+        "ordered"
+      ]
+    ]
+  },
+  {
+    "id": "m2",
+    "z": "demo",
+    "type": "inject",
+    "name": "2 · B scores 1",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"match\":\"final\",\"seq\":2,\"side\":\"B\",\"points\":1,\"target\":5}",
+    "payloadType": "json",
+    "once": false,
+    "x": 145,
+    "y": 200,
+    "wires": [
+      [
+        "ordered"
+      ]
+    ]
+  },
+  {
+    "id": "ordered",
+    "type": "match-sequence",
+    "z": "demo",
+    "x": 405,
+    "y": 140,
+    "wires": [
+      [
+        "q0"
+      ],
+      [
+        "q1"
+      ],
+      [
+        "q2"
+      ]
+    ]
+  },
+  {
+    "id": "q0",
+    "type": "debug",
+    "z": "demo",
+    "name": "Score",
+    "active": true,
+    "complete": "matchSequence",
+    "targetType": "msg",
+    "x": 650,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "q1",
+    "type": "debug",
+    "z": "demo",
+    "name": "Review",
+    "active": true,
+    "complete": "matchSequence",
+    "targetType": "msg",
+    "x": 650,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "q2",
+    "type": "debug",
+    "z": "demo",
+    "name": "Retry",
+    "active": true,
+    "complete": "matchSequence",
+    "targetType": "msg",
+    "x": 650,
+    "y": 200,
+    "wires": []
+  }
+]
